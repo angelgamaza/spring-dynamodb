@@ -1,0 +1,69 @@
+## Docker Compose configuration file for local development environment
+services:
+
+    # DynamoDB container
+    dynamodb:
+        image: amazon/dynamodb-local:latest
+        container_name: dynamodb
+        restart: unless-stopped
+        user: root
+        command: '-jar DynamoDBLocal.jar -sharedDb -dbPath ./data'
+        working_dir: /home/dynamodblocal
+        ports:
+            - '8000:8000'
+        volumes:
+            - dynamodb-data:/home/dynamodblocal/data
+        healthcheck:
+            test: [ 'CMD-SHELL', 'curl -s http://localhost:8000 || exit 1' ]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+    # DynamoDB initalization container
+    dynamodb-init:
+        image: amazon/aws-cli:latest
+        container_name: dynamodb-init
+        entrypoint: [ '/bin/sh', '-c' ]
+        command: >
+            'if ! aws dynamodb list-tables --endpoint-url http://dynamodb:8000 | grep -q '"table_game"'; then
+                echo "Table \"table_game\" does not exist, creating...";  
+                aws dynamodb create-table --cli-input-json file:///init.json --endpoint-url http://dynamodb:8000;
+                aws dynamodb batch-write-item --request-items file:///data.json --endpoint-url http://dynamodb:8000;
+            else
+                echo "Table \"table_game\" already exists, skipping initialization...";
+            fi'
+        depends_on:
+            dynamodb:
+                condition: service_healthy
+        volumes:
+            - ./init/init.json:/init.json:ro
+            - ./init/data.json:/data.json:ro
+        environment:
+            AWS_ACCESS_KEY_ID: dummy
+            AWS_SECRET_ACCESS_KEY: dummy
+            AWS_DEFAULT_REGION: eu-west-1
+
+    # Application container
+    app:
+        container_name: app
+        restart: unless-stopped
+        build:
+            context: .
+            dockerfile: Dockerfile
+        ports:
+            - '8080:8080'
+        depends_on:
+            dynamodb:
+                condition: service_healthy
+            dynamodb-init:
+                condition: service_completed_successfully
+        healthcheck:
+            test: [ 'CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:8080/dynamo/api/actuator/health' ]
+            interval: 15s
+            timeout: 5s
+            retries: 3
+            start_period: 25s
+
+## Volumes
+volumes:
+    dynamodb-data:

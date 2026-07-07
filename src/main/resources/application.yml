@@ -1,0 +1,39 @@
+## Server properties ##
+server:
+    port: 8080
+    servlet:
+        context-path: /dynamo
+
+## Spring properties ##
+spring:
+    application:
+        name: spring-dynamodb
+    profiles:
+        active: dev
+    mvc:
+        servlet:
+            path: /api
+
+## Management Properties ##
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health
+
+---
+## AWS Properties ##
+aws:
+    region: DUMMY
+    access-key: DUMMY
+    secret-key: DUMMY
+    dynamodb:
+        endpoint: http://dynamodb:8000
+spring:
+    config:
+        activate:
+            on-profile: dev
+management:
+    endpoint:
+        health:
+            show-details: always

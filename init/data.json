@@ -1,0 +1,184 @@
+{
+    "table_game": [
+        {
+            "PutRequest": {
+                "Item": {
+                    "id": {
+                        "S": "550e8400-e29b-41d4-a716-446655440000"
+                    },
+                    "name": {
+                        "S": "Virus"
+                    },
+                    "description": {
+                        "S": "A fast-paced card game where players spread a virus to infect others."
+                    },
+                    "min_players": {
+                        "N": "2"
+                    },
+                    "max_players": {
+                        "N": "4"
+                    },
+                    "price": {
+                        "N": "19.99"
+                    },
+                    "created_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    },
+                    "updated_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    }
+                }
+            }
+        },
+        {
+            "PutRequest": {
+                "Item": {
+                    "id": {
+                        "S": "550e8400-e29b-41d4-a716-446655440001"
+                    },
+                    "name": {
+                        "S": "Exploding Kittens"
+                    },
+                    "description": {
+                        "S": "A card game about kittens that explode, and other things."
+                    },
+                    "min_players": {
+                        "N": "2"
+                    },
+                    "max_players": {
+                        "N": "5"
+                    },
+                    "price": {
+                        "N": "29.99"
+                    },
+                    "created_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    },
+                    "updated_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    }
+                }
+            }
+        },
+        {
+            "PutRequest": {
+                "Item": {
+                    "id": {
+                        "S": "550e8400-e29b-41d4-a716-446655440002"
+                    },
+                    "name": {
+                        "S": "The Mind"
+                    },
+                    "description": {
+                        "S": "A cooperative card game where players must play cards in ascending order."
+                    },
+                    "min_players": {
+                        "N": "2"
+                    },
+                    "max_players": {
+                        "N": "4"
+                    },
+                    "price": {
+                        "N": "14.99"
+                    },
+                    "created_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    },
+                    "updated_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    }
+                }
+            }
+        },
+        {
+            "PutRequest": {
+                "Item": {
+                    "id": {
+                        "S": "550e8400-e29b-41d4-a716-446655440003"
+                    },
+                    "name": {
+                        "S": "Party & Co."
+                    },
+                    "description": {
+                        "S": "A party game where teams compete in various challenges."
+                    },
+                    "min_players": {
+                        "N": "4"
+                    },
+                    "max_players": {
+                        "N": "16"
+                    },
+                    "price": {
+                        "N": "39.99"
+                    },
+                    "created_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    },
+                    "updated_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    }
+                }
+            }
+        },
+        {
+            "PutRequest": {
+                "Item": {
+                    "id": {
+                        "S": "550e8400-e29b-41d4-a716-446655440004"
+                    },
+                    "name": {
+                        "S": "Cluedo"
+                    },
+                    "description": {
+                        "S": "A classic mystery game where players deduce who committed the crime."
+                    },
+                    "min_players": {
+                        "N": "3"
+                    },
+                    "max_players": {
+                        "N": "6"
+                    },
+                    "price": {
+                        "N": "24.99"
+                    },
+                    "created_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    },
+                    "updated_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    }
+                }
+            }
+        },
+        {
+            "PutRequest": {
+                "Item": {
+                    "id": {
+                        "S": "550e8400-e29b-41d4-a716-446655440005"
+                    },
+                    "name": {
+                        "S": "Monopoly"
+                    },
+                    "description": {
+                        "S": "A real estate trading game where players buy and sell properties."
+                    },
+                    "min_players": {
+                        "N": "2"
+                    },
+                    "max_players": {
+                        "N": "6"
+                    },
+                    "price": {
+                        "N": "49.99"
+                    },
+                    "created_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    },
+                    "updated_at": {
+                        "S": "2025-03-13T14:25:29.748804500Z"
+                    }
+                }
+            }
+        }
+    ]
+}
